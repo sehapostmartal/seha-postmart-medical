@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState } from "react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Menu, X, Phone, MessageCircle, Heart } from "lucide-react"
 
@@ -23,10 +24,14 @@ export function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-                <Heart className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-green-800">SehaPostmart</span>
+              <Image 
+                src="/seha-logo.png" 
+                alt="صحة بوست مارت" 
+                width={32} 
+                height={32} 
+                className="rounded-lg"
+              />
+              <span className="text-xl font-bold text-green-800">صحة بوست مارت</span>
             </Link>
           </div>
 

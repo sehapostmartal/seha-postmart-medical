@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Youtube, Heart } from "lucide-react"
 
 export function Footer() {
@@ -9,10 +10,14 @@ export function Footer() {
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-                <Heart className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold">SehaPostmart</span>
+              <Image 
+                src="/seha-logo.png" 
+                alt="صحة بوست مارت" 
+                width={32} 
+                height={32} 
+                className="rounded-lg"
+              />
+              <span className="text-xl font-bold">صحة بوست مارت</span>
             </div>
             <p className="text-green-200 mb-4 text-sm leading-relaxed">
               العيادة الرقمية الذكية - منصتك للمحتوى الطبي الموثوق والمنتجات الطبيعية.
@@ -86,7 +91,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="border-t border-green-800 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
           <p className="text-green-200 text-sm">
-            © 2024 SehaPostmart. جميع الحقوق محفوظة.
+            © 2024 صحة بوست مارت. جميع الحقوق محفوظة.
           </p>
           <div className="flex space-x-6 mt-4 sm:mt-0">
             <Link href="#" className="text-green-200 hover:text-white text-sm transition-colors">
