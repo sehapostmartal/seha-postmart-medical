@@ -1,141 +1,221 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# 🏥 SehaPostmart - منصة العيادة الرقمية الذكية
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+منصة عربية متكاملة تجمع بين المحتوى الطبي، وبيع المنتجات الطبيعية، وتقديم الاستشارات الصحية الذكية. تم تطويرها باستخدام أحدث التقنيات لضمان تجربة مستخدم سلسة وآمنة.
 
-## ✨ Technology Stack
+## ✨ الميزات الرئيسية
 
-This scaffold provides a robust foundation built with:
+### 🛍️ نظام إدارة المنتجات الطبيعية
+- عرض المنتجات الطبيعية مع تفاصيل شاملة
+- نظام بحث وتصفية متقدم
+- تكامل مع WhatsApp للطلبات المباشرة
+- إدارة المنتجات من لوحة التحكم
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 📰 نظام المقالات الصحية
+- مقالات طبية متنوعة وموثوقة
+- تصنيف المقالات حسب المجال الطبي
+- عرض معلومات المؤلف ووقت القراءة
+- نظام إدارة المقالات من لوحة التحكم
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 🏥 نظام الاستشارات الطبية
+- نموذج استشارة صحي متكامل
+- حفظ الاستشارات في قاعدة البيانات
+- إمكانية الرد على الاستشارات من لوحة التحكم
+- توفير اقتراحات صحية ذكية
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### ⭐ نظام تقييم المستخدمين
+- عرض آراء وتجارب المستخدمين
+- حساب متوسط التقييمات
+- عرض توزيع التقييمات
+- تصفية التقييمات حسب التصنيف
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+### 🛡️ لوحة تحكم للمسؤولين
+- واجهة إدارة متكاملة
+- نظام مصادقة آمن
+- إدارة المنتجات والمقالات والاستشارات
+- عرض الإحصائيات والتقارير
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+## 🚀 التقنيات المستخدمة
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+### الواجهة الأمامية
+- **⚡ Next.js 14** - إطار العمل React مع App Router
+- **📘 TypeScript** - JavaScript آمن بالأنواع
+- **🎨 Tailwind CSS** - إطار عمل CSS للأدوات المساعدة
+- **🧩 Shadcn/ui** - مكونات واجهة مستخدم عالية الجودة
+- **🎯 Lucide React** - مكتبة الأيقونات
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+### الواجهة الخلفية
+- **🗄️ Prisma ORM** - طبقة الوصول إلى قاعدة البيانات
+- **🔐 Bearer Token** - نظام المصادقة
+- **🌐 Supabase** - قاعدة بيانات PostgreSQL كخدمة
 
-## 🎯 Why This Scaffold?
+## 🚀 البدء السريع
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+### المتطلبات
+- Node.js 18 أو أحدث
+- npm أو yarn
 
-## 🚀 Quick Start
+### التثبيت والتشغيل
 
 ```bash
-# Install dependencies
+# تثبيت الاعتماديات
 npm install
 
-# Start development server
+# تهيئة قاعدة البيانات
+npm run db:push
+
+# تشغيل خادم التطوير
 npm run dev
 
-# Build for production
+# بناء المشروع
 npm run build
-
-# Start production server
-npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+افتح [http://localhost:3000](http://localhost:3000) لعرض التطبيق.
 
-## 🤖 Powered by Z.ai
-
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
+## 📁 هيكل المشروع
 
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+seha-postmart/
+├── src/
+│   ├── app/
+│   │   ├── api/                 # واجهات برمجة التطبيقات
+│   │   ├── admin/              # لوحة التحكم
+│   │   ├── articles/           # صفحة المقالات
+│   │   ├── consultation/       # صفحة الاستشارات
+│   │   ├── membership/         # صفحة العضوية
+│   │   ├── products/           # صفحة المنتجات
+│   │   └── testimonials/       # صفحة التقييمات
+│   ├── components/
+│   │   ├── ui/                 # مكونات Shadcn/ui
+│   │   └── layout/             # مكونات التخطيط
+│   ├── hooks/                  # Hooks مخصصة
+│   └── lib/                    # مكتبات الأدوات
+├── prisma/                     # مخطط قاعدة البيانات
+├── supabase/                   # إعدادات Supabase
+└── db/                         # ملفات قاعدة البيانات
 ```
 
-## 🎨 Available Features & Components
+## 🗄️ قواعد البيانات
 
-This scaffold includes a comprehensive set of modern web development tools:
+### الجداول الرئيسية
+- **Categories** - تصنيفات المنتجات والمقالات
+- **Products** - المنتجات الطبيعية
+- **Articles** - المقالات الصحية
+- **Testimonials** - تقييمات المستخدمين
+- **Consultations** - استشارات المستخدمين
+- **Admin** - بيانات المسؤولين
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+## 🔐 نظام المصادقة
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+يستخدم النظام نظام مصادقة بسيط يعتمد على Bearer Token للمسؤولين:
+- تخزين بيانات المسؤولين في جدول `Admin`
+- التحقق من الصلاحيات في واجهات برمجة التطبيقات المحمية
+- إرسال Token في رأس الطلب (`Authorization: Bearer <token>`)
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+## 🌐 التكامل مع Supabase
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### الإعداد المحلي
+- استخدام Supabase CLI للتطوير المحلي
+- تكوين قاعدة بيانات PostgreSQL محلية
+- تطبيق سياسات الأمان (RLS)
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+### الإعداد الإنتاجي
+- استخدام Supabase Cloud للبيئة الإنتاجية
+- تكامل متكامل مع Prisma ORM
+- دعم كامل للبيانات العلائقية
 
-## 🤝 Get Started with Z.ai
+## 📱 واجهات المستخدم
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+### الصفحات الرئيسية
+- **الصفحة الرئيسية** - عرض عام للمشروع
+- **المنتجات** - عرض المنتجات الطبيعية مع البحث والتصفية
+- **المقالات** - عرض المقالات الصحية المصنفة
+- **الاستشارات** - نموذج استشارة صحي متكامل
+- **التقييمات** - عرض آراء المستخدمين
+- **العضوية** - معلومات عن العضوية
+- **لوحة التحكم** - واجهة إدارة للمسؤولين
+
+### المكونات المتاحة
+- **التخطيط**: Header, Footer, Card, Separator
+- **النماذج**: Input, Textarea, Select, Button
+- **التنقل**: Navigation Menu, Breadcrumb
+- **العرض**: Badge, Avatar, Progress
+- **التفاعل**: Dialog, Sheet, Tooltip
+
+## 🔧 واجهات برمجة التطبيقات
+
+### واجهات المنتجات
+- `GET /api/products` - جلب جميع المنتجات
+- `GET /api/products/:id` - جلب منتج محدد
+- `POST /api/admin/products` - إضافة منتج جديد
+- `PUT /api/admin/products/:id` - تحديث منتج
+- `DELETE /api/admin/products/:id` - حذف منتج
+
+### واجهات المقالات
+- `GET /api/articles` - جلب جميع المقالات
+- `GET /api/articles/:id` - جلب مقال محدد
+- `POST /api/admin/articles` - إضافة مقال جديد
+- `PUT /api/admin/articles/:id` - تحديث مقال
+- `DELETE /api/admin/articles/:id` - حذف مقال
+
+### واجهات الاستشارات
+- `GET /api/consultations` - جلب جميع الاستشارات
+- `POST /api/consultations` - إضافة استشارة جديدة
+- `GET /api/admin/consultations` - جلب الاستشارات للمسؤول
+- `PUT /api/admin/consultations/:id` - تحديث استشارة
+
+### واجهات التقييمات
+- `GET /api/testimonials` - جلب جميع التقييمات
+- `POST /api/testimonials` - إضافة تقييم جديد
+
+## 🛡️ الأمان
+
+### حماية البيانات
+- تشفير البيانات الحساسة
+- استخدام سياسات الأمان في Supabase
+- التحقق من صحة المدخلات
+
+### حماية الواجهات
+- حماية واجهات برمجة التطبيقات المحمية
+- التحقق من صلاحيات المسؤولين
+- منع هجمات CSRF و XSS
+
+## 📊 الأداء
+
+### تحسين الواجهة الأمامية
+- تحميل الصور بشكل متأخر
+- التخزين المؤقت للمكونات
+- تحسين أداء التمرير
+
+### تحسين الواجهة الخلفية
+- فهرسة قواعد البيانات
+- تحسين الاستعلامات
+- استخدام التخزين المؤقت
+
+## 🚀 النشر
+
+### البيئة المحلية
+- استخدام SQLite للتطوير
+- تكامل مع Supabase المحلي
+- دعم كامل للتطوير
+
+### البيئة الإنتاجية
+- استخدام Supabase Cloud
+- تكامل مع Vercel أو Netlify
+- دعم كامل للإنتاج
+
+## 📖 الوثائق
+
+للحصول على وثائق تفصيلية، راجع ملف [DOCUMENTATION.md](./DOCUMENTATION.md).
+
+## 🤝 المساهمة
+
+نرحب بالمساهمات في تطوير المشروع. يرجى قراءة إرشادات المساهمة قبل إرسال طلبات السحب.
+
+## 📄 الرخصة
+
+هذا المشروع مفتوح المصدر ومرخص تحت رخصة MIT.
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+**ملاحظة**: هذا المشروع تم تطويره باستخدام [Z.ai](https://chat.z.ai) - مساعد البرمجة الذكي.
