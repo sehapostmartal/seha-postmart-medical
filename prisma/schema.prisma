@@ -9,24 +9,168 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider = "postgresql"
+  url      = env("SUPABASE_DATABASE_URL")
 }
 
 model User {
-  id        String   @id @default(cuid())
+  id        String   @id @default(uuid()) @db.Uuid
   email     String   @unique
   name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  phone     String?
+  isMember  Boolean  @default(false)
+  memberId  String?
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+  
+  orders     Order[]
+  consultations Consultation[]
+  
+  @@map("users")
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Category {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  nameAr      String   @map("name_ar")
+  description String?
+  slug        String   @unique
+  type        CategoryType
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+  
+  products Product[]
+  articles Article[]
+  
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  nameAr      String   @map("name_ar")
+  description String
+  descriptionAr String @map("description_ar")
+  price       Float    @db.Decimal(10, 2)
+  image       String?
+  images      String?  // JSON string
+  sku         String?
+  inStock     Boolean  @default(true) @map("in_stock")
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  isBestseller Boolean @default(false) @map("is_bestseller")
+  categoryId  String   @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+  
+  category    Category @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+  
+  @@map("products")
+}
+
+model Article {
+  id          String   @id @default(uuid()) @db.Uuid
+  title       String
+  titleAr     String   @map("title_ar")
+  content     String
+  contentAr   String   @map("content_ar")
+  excerpt     String?
+  excerptAr   String?  @map("excerpt_ar")
+  image       String?
+  slug        String   @unique
+  categoryId  String?  @db.Uuid
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  isPopular   Boolean  @default(false) @map("is_popular")
+  views       Int      @default(0)
+  metaTitle   String?  @map("meta_title")
+  metaDescription String? @map("meta_description")
+  metaKeywords String? @map("meta_keywords")
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+  
+  category    Category? @relation(fields: [categoryId], references: [id])
+  
+  @@map("articles")
+}
+
+model Consultation {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  phone     String?
+  age       Int?
+  gender    String?
+  healthDescription String @map("health_description")
+  aiRecommendation String? @map("ai_recommendation")
+  status    ConsultationStatus @default(PENDING)
+  userId    String?  @db.Uuid @map("user_id")
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+  
+  user      User? @relation(fields: [userId], references: [id])
+  
+  @@map("consultations")
+}
+
+model Order {
+  id        String      @id @default(uuid()) @db.Uuid
+  orderNumber String    @unique @map("order_number")
+  userId    String?     @db.Uuid @map("user_id")
+  status    OrderStatus @default(PENDING)
+  total     Float       @db.Decimal(10, 2)
+  notes     String?
+  createdAt DateTime    @default(now()) @db.Timestamptz
+  updatedAt DateTime    @updatedAt @db.Timestamptz
+  
+  user      User? @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @db.Uuid @map("order_id")
+  productId String   @db.Uuid @map("product_id")
+  quantity  Int
+  price     Float    @db.Decimal(10, 2)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+  
+  @@map("order_items")
+}
+
+model Testimonial {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  location  String?
+  rating    Int      @db.SmallInt
+  content   String
+  date      DateTime? @db.Date
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  
+  @@map("testimonials")
+}
+
+enum CategoryType {
+  PRODUCT
+  ARTICLE
+}
+
+enum ConsultationStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
 }
